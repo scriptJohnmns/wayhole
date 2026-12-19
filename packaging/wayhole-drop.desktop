@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=wayhole Drop Widget
+GenericName=Floating LAN File Drop Widget
+Comment=Widget flutuante animado para envio de arquivos em streaming BLAKE3
+Exec=/usr/local/bin/wayhole-gui --drop-widget
+Icon=wayhole
+Terminal=false
+Categories=Utility;Network;
+Keywords=drop;widget;wayhole;file;transfer;

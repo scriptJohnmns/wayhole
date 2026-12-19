@@ -1,0 +1,28 @@
+[Unit]
+Description=wayhole privileged kernel KVM, clipboard & QUIC daemon
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Isolamento de privilégios: roda sob usuário dedicado `wayhole` com grupo suplementar `input`
+# (para /dev/input/event* e /dev/uinput via regra udev), mantendo `wayhole-gui` 100% sem privilégios.
+User=wayhole
+Group=wayhole
+SupplementaryGroups=input
+RuntimeDirectory=wayhole
+RuntimeDirectoryMode=0770
+StateDirectory=wayhole
+ExecStart=/usr/local/bin/wayholed --config /var/lib/wayhole/config.toml --socket /run/wayhole/wayholed.sock --identity-dir /var/lib/wayhole/identity --downloads-dir /var/lib/wayhole/downloads
+Restart=on-failure
+RestartSec=2
+
+# Hardening adicional
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/lib/wayhole /run/wayhole
+
+[Install]
+WantedBy=multi-user.target

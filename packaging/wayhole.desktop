@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=wayhole
+GenericName=Software KVM, Clipboard & File Drop
+Comment=KVM a nível de kernel (evdev/uinput), clipboard Wayland e transferência BLAKE3
+Exec=/usr/local/bin/wayhole-gui
+Icon=wayhole
+Terminal=false
+Categories=Utility;Network;System;
+Keywords=kvm;wayland;clipboard;drop;lan;file;transfer;

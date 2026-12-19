@@ -1,0 +1,7 @@
+# Permite que o daemon `wayholed` (executado no grupo `input`) crie dispositivos virtuais
+# em `/dev/uinput` sem precisar rodar como `root`.
+#
+# Instalação:
+#   sudo cp packaging/99-wayhole-uinput.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", GROUP="input", MODE="0660", OPTIONS+="static_node=uinput"
